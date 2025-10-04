@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title><b>Bloom Beauty</b></title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <style>
+            body {
+                font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+                background: rgb(233, 209, 189);
+                font-size: larger;
+            }
+
+
+            nav {
+                background: rgb(233, 147, 112);
+                color: rgb(26, 24, 24);
+
+            }
+
+            /* Logo styling */
+            .navbar-logo {
+                height: 40px;
+                width: 200px;
+
+            }
+
+            .nav-link:hover {
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 20px;
+            }
+
+            .explore-btn:hover {
+                background: #f1d1b7;
+
+            }
+
+         
+
+          
+
+        
+
+            .home {
+                overflow: hidden;
+                background-image: url(img/home\ img.png);
+                position: absolute;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                text-align: center;
+                justify-content: center;
+                animation: change 10s infinite ease-in-out;
+                font-weight: 800;
+                text-transform: uppercase;
+                padding: 150px 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                height: auto;
+            }
+
+
+
+
+            .home {
+                padding: 150px 20px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                height: 100vh;
+                text-align: center;
+                position: relative;
+            }
+
+            @media (max-width: 768px) {
+                .home h1 {
+                    font-size: 2.2rem;
+                }
+
+                .home p {
+                    font-size: 1rem;
+                }
+            }
+
+            /* Section Styles */
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                text-align: center;
+                margin-bottom: 40px;
+                            color: rgb(17, 17, 16);
+
+                font-size: 36px;
+                font-weight: 700;
+            }
+
+            /* Products Section */
+            .products {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 30px;
+            }
+
+            .card {
+                background: transparent;
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease;
+            }
+
+            .product-card:hover {
+                transform: translateY(-10px);
+            }
+
+.btn{
+    border: 1px solid;
+    border-radius: 10px;
+                    background: rgb(233, 147, 112);
+
+}
+.action-btn:hover{
+    background:rgb(241, 186, 164) ;
+}
+
+
+           
+            /* Make all images responsive globally */
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            /* Home section adjustments for small screens */
+            @media(max-width: 768px) {
+                .home {
+                    padding: 100px 20px;
+                    /* slightly less padding */
+                    height: auto;
+                    /* allow height to adjust */
+                    align-items: center;
+                }
+
+                .home h1 {
+                    font-size: 2rem;
+                }
+
+                .home p {
+                    font-size: 1rem;
+                }
+
+                /* Buttons */
+                .home a.btn {
+                    padding: 10px 20px;
+                    font-size: 1rem;
+                }
+            }
+
+            /* Product grid: switch to single column on very small screens */
+            @media(max-width: 600px) {
+                .products {
+                    grid-template-columns: 1fr !important;
+                    /* Force single column */
+                }
+
+                /* Reduce image size if needed */
+                .product-img {
+                    height: auto;
+                }
+
+                /* Adjust product title font size */
+                .product-title {
+                    font-size: 1.2rem;
+                }
+
+            }
+
+            /* Contact iframe map responsiveness */
+            @media(max-width: 768px) {
+                iframe {
+                    width: 100%;
+                    height: auto;
+                }
+            }
+
+            /* Modal dialog responsiveness */
+            @media(max-width: 768px) {
+                .modal-dialog {
+                    max-width: 95%;
+                }
+            }
+
+            /* Footer layout adjustments for small screens */
+            @media(max-width: 768px) {
+                footer .footer-content {
+                    flex-direction: column;
+                    align-items: center;
+                }
+
+                .footer-section {
+                    min-width: 200px;
+                    /* keep sections readable */
+                }
+            }
+
+            /* Make form controls full width on small screens */
+            @media(max-width: 576px) {
+                .form-control {
+                    width: 100%;
+                }
+            }
+
+            /* Buttons and clickable elements: ensure tap targets are big enough */
+            @media(max-width: 480px) {
+                body {
+                    font-size: medium;
+                }
+
+                .section-title {
+                    font-size: 28px;
+                }
+
+                .btn {
+                    padding: 10px 15px;
+                    font-size: 1rem;
+                }
+            }
+
+            /* Footer */
+            footer {
+                background: #333;
+                color: white;
+                text-align: center;
+                padding: 20px
+            }
+
+            .footer-content {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .footer-section {
+                flex: 1;
+                min-width: 250px;
+            }
+
+            .footer-section h3 {
+                margin-bottom: 20px;
+                color: #0d0d0e;
+            }
+
+            .social-icons a {
+                color: white;
+                font-size: 24px;
+                margin-right: 15px;
+                transition: color 0.3s ease;
+            }
+
+            .social-icons a:hover {
+                color: #f3f3f8;
+            }
+
+            footer {
+                background: rgb(233, 147, 112);
+
+                color: rgb(26, 19, 19);
+                padding: 20px 0;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg fixed-top navbar-light">
+            <div class="container">
+
+
+
+                <a class="navbar-brand" href="#"><b> BLOOM BEAUTY </b></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- home -->
+        <section class="home" id="home">
+            <div class="container">
+                <h1><b>Welcome To  Bloom Beauty</b></h1>
+                <p> where your unique glow begins. Uncover exclusive beauty essentials crafted to make you shine
+                    effortlessly.</p>
+                <a href="#products" class="btn explore-btn" style="background:rgb(233, 147, 112);
+">Shop Now</a>
+            </div>
+        </section>
+        <!-- products  section -->
+        <section id="products">
+            <div class="container">
+                <div class="section-title">
+                    <h2><b>~Our Products~</b></h2>
+                </div>
+                <!-- Product Grid -->
+                <div class="products">
+                    <!-- Product 1 -->
+                   <div class="card" style="width: 18rem;">
+  <img src="img/primer.jpg" class="card-img-top" alt="primer">
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="product-price">RS:1,500</p>
+     <a href="#" class="btn">Buy Now</a>
+
+</div>
+</div>
+                    <!-- Product 2 -->
+                   <div class="card" style="width: 18rem;">
+  <img src="img/maskara.jpg" class="card-img-top" alt="maskara">
+  <div class="card-body">
+    <h5 class="card-title">Maskara</h5>
+    <p class="product-price">RS:500</p>
+    <a href="#" class="btn">Buy Now</a>
+
+  </div>
+</div>
+                    <!-- Product 3-->
+                  <div class="card" style="width: 18rem;">
+  <img src="img/highlighter.jpg" class="card-img-top" alt="highlighter">
+  <div class="card-body">
+    <h5 class="card-title">Hihlighter</h5>
+        <p class="product-price">RS:1,200</p>
+     <a href="#" class="btn">Buy Now</a>
+ </div>
+</div>
+                    <!-- Product 4 -->
+                  <div class="card" style="width: 18rem;">
+  <img src="img/eye shadow.jpg" class="card-img-top" alt="eye shadow">
+  <div class="card-body">
+    <h5 class="card-title">Gliter Eye Shadow</h5>
+    <p class="product-price">RS:1,800</p>
+    <a href="#" class="btn">Buy Now</a>
+  </div>
+</div>
+                    <!-- Product 5 -->
+                   <div class="card" style="width: 18rem;">
+  <img src="img/plish.jpg" class="card-img-top" alt="nail paint">
+  <div class="card-body">
+    <h5 class="card-title">Nail Paint</h5>
+    <p class="product-price">RS:200 Each</p>
+    <a href="#" class="btn">Buy Now</a>
+  </div>
+</div>
+                    <!-- Product 6 -->
+<div class="card" style="width: 18rem;">
+  <img src="img/brushes.jpg" class="card-img-top" alt=" brushes">
+  <div class="card-body">
+    <h5 class="card-title">Brushes</h5>
+    <p class="product-price">RS:2,000</p>
+    <a href="#" class="btn">Buy Now</a>
+  </div>
+</div>
+                    <!-- Product 7 -->
+                   <div class="card" style="width: 18rem;">
+  <img src="img/blender.jpg" class="card-img-top" alt="sponges">
+  <div class="card-body">
+    <h5 class="card-title">Sponges</h5>
+    <p class="product-price">RS:400</p>
+    <a href="#" class="btn">Buy Now</a>
+  </div>
+</div>
+                      <!-- Product 8-->
+<div class="card" style="width: 18rem;">
+  <img src="img/compact powder.jpg" class="card-img-top" alt="compact powder">
+  <div class="card-body">
+    <h5 class="card-title">Compact Powder</h5>
+    <p class="product-price">RS:1,400</p>
+    <a href="#" class="btn">Buy Now</a>
+  </div>
+</div>
+                     <!-- Product 9 -->
+                  <div class="card" style="width: 18rem;">
+  <img src="img/foundation fair.jpg" class="card-img-top" alt="foundation 3 in 1">
+  <div class="card-body">
+    <h5 class="card-title">Foundation 3-in-1</h5>
+    <p class="product-price">RS:4,000</p>
+    <a href="#" class="btn">Buy Now</a>
+
+</div>
+</div>
+                     <!-- Product 10 -->
+                   <div class="card" style="width: 18rem;">
+  <img src="img/eye shadow.png" class="card-img-top" alt="eye shadow">
+  <div class="card-body">
+    <h5 class="card-title">Eye Shadow Matte</h5>
+    <p class="product-price">RS:1,800</p>
+    <a href="#" class="btn">Buy Now</a>
+ 
+</div>
+</div>
+                     <!-- Product 11-->
+                    <div class="card" style="width: 18rem;">
+  <img src="img/foundation.jpg" class="card-img-top" alt="foundation">
+  <div class="card-body">
+    <h5 class="card-title">Foundation</h5>
+    <p class="product-price">RS:2,000</p>
+    <a href="#" class="btn">Buy Now</a>
+
+</div>
+</div>
+                     <!-- Product 12-->
+                   <div class="card" style="width: 18rem;">
+  <img src="img/tint.jpg" class="card-img-top" alt="tint">
+  <div class="card-body">
+    <h5 class="card-title">Tint</h5>
+    <p class="product-price">RS:1,000</p>
+    <a href="#" class="btn">Buy Now</a>
+ 
+</div>
+</div>
+                     <!-- Product 13 -->
+                   <div class="card" style="width: 18rem;">
+  <img src="img/lipglos.jpg" class="card-img-top" alt="lip glooss">
+  <div class="card-body">
+    <h5 class="card-title">Lip Gloss</h5>
+    <p class="product-price">RS:700 Each</p>
+     <a href="#" class="btn">Buy Now</a>
+
+                          </div>
+</div>
+                     <!-- Product 14 -->
+                   <div class="card" style="width: 18rem;">
+  <img src="img/blush.jpg" class="card-img-top" alt="blush">
+  <div class="card-body">
+    <h5 class="card-title">Blush</h5>
+    <p class="product-price">RS:2,000</p>
+       <a href="#" class="btn">Buy Now</a>
+
+  </div>
+</div>
+                     <!-- Product 15-->
+                    <div class="card" style="width: 18rem;">
+  <img src="img/serum.jpg" class="card-img-top" alt="serum">
+  <div class="card-body">
+    <h5 class="card-title">Serum</h5>
+    <p class="product-price">RS:3,000</p>
+         <a href="#" class="btn">Buy Now</a>
+
+  </div>
+</div>
+                </div>
+        </section><br><br><br><br>
+        <!-- About us -->
+
+<section id="about">
+    <div>
+        <div style="text-align: center;">
+             <h2 ><b> ~ About Us ~</b></h2>
+        <p >  
+
+At Bloom Beauty, we believe everyone deserves to feel confident and beautiful. We're passionate about offering high-quality, cruelty-free, and eco-friendly cosmetics that celebrate diversity and self-expression. Our goal is to empower you to shine and embrace your unique beauty every day.  
+
+Thank you for choosing Bloom Beauty — where your beauty blossoms.</p>
+        </div>
+     
+    </div>
+</section>
+        <!-- Contact -->
+        <section id="contact" class="py-5 ">
+            <div class="container">
+                <h2 class="text-center mb-5 display-5 fw-bold" style="color:#030303">
+<b>                    ~ Contact Us ~</b>
+                </h2>
+                <div class="row justify-content-center g-5">
+                    <!-- Contact Form -->
+                    <div class="col-md-6">
+                        <form id="contactForm" class="p-4 bg-transparent rounded shadow-sm">
+                            <div class="mb-4">
+                                <label for="name" class="form-label fw-semibold">Full Name:</label>
+                                <input type="text" class="form-control" id="name" placeholder="Your full name" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="form-label fw-semibold">Email address:</label>
+                                <input type="email" class="form-control" id="email" placeholder="name@example.com"
+                                    required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="Feedback" class="form-label fw-semibold">Feedback:</label>
+                                <textarea class="form-control" id="Feedback" rows="3"
+                                    placeholder="Write your Feedback here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 fw-bold" style="            background:rgb(233, 147, 112);
+
+ border: none;">
+                                Send
+                            </button>
+                            <p id="formMsg" class="mt-3 text-success text-center"></p>
+                        </form>
+                    </div>
+                    <!-- Contact Info -->
+                    <div class="col-md-6">
+                        <div
+                            class="p-4 bg-transparent rounded shadow-sm h-300 d-flex flex-column justify-content-center ">
+                            <h3 class="mb-4 fw-bold" style="color: #0d0d0e;">Get in Touch</h3><br>
+
+                            <p><i class="fas fa-map-marker-alt me-2" style="color:#0c0c0c;"></i>123 cosmetic street, bloom City, FC
+                                12345</p>
+                            <p><i class="fas fa-phone me-2" style="color:#0c0c0c;"></i>(555) 123-Bloom</p>
+                            <p>
+                                <i class="fas fa-envelope me-2" style="color:#0a0a0a;"></i>
+                                <a href="mailto:info@bloombeauty.com" class="text-decoration-none"
+                                    style="color: #030303;">
+                                    info@bloombeauty.com
+                                </a>
+                            </p>
+                            <p><i class="fas fa-clock me-2" style="color:#0a0a0a;"></i>Monday-Saturday: 9AM-6PM</p>
+                        </div>
+                    </div>
+    
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- footer -->
+        <footer>
+            <div class="container footer-content">
+                <div class="footer-section">
+                    <h3>Bloom Beauty</h3>
+                    <p>Empowering your natural beauty with high-quality, cruelty-free cosmetics.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" style="text-decoration: none; color: #030303;">Home</a></li>
+                        <li><a href="#products" style="text-decoration: none; color: #030303;">Products</a></li>
+                        <li><a href="#contact" style="text-decoration: none; color: #030303;">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons"> <a href="#https://www.facebook.com/" style="text-decoration: none;"> <i
+                                class="fa-brands fa-facebook"></i></a>
+                        <a href="#"> <i class="fab fa-twitter"></i></a>
+                        <a href="#https://www.instagram.com/"> <i class="fab fa-instagram"></i></a>
+                        <a href="#https://www.pinterest.com/"> <i class="fab fa-pinterest"></i> </a>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <div class="container">
+                <p>&copy; 2025  Bloom Beauty. All rights reserved.</p>
+            </div>
+        </footer>
+        <script>
+          
+            // Contact form functionality
+            document.getElementById("contactForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                document.getElementById("formMsg").textContent = "Thank you for contacting us. We will get back to you soon!";
+                this.reset();
+            });
+
+
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
+            integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+            crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
+            integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
+            crossorigin="anonymous"></script>
+    </body>
+
+    </html>
+</body>
+
+</html>
